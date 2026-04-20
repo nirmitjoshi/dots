@@ -1,0 +1,196 @@
+input {
+    keyboard {
+        numlock
+    }
+
+    touchpad {
+        // off
+        tap
+        natural-scroll
+        accel-speed 0.1
+    }
+
+    mouse {
+        // off
+    }
+
+    trackpoint {
+        // off
+    }
+}
+
+cursor {
+    xcursor-theme "Bibata-Modern-Ice"
+    xcursor-size 28
+}
+
+layout {
+    gaps 5
+    center-focused-column "never"
+
+    preset-column-widths {
+        proportion 0.33333
+        proportion 0.5
+        proportion 0.66667
+    }
+
+    default-column-width { proportion 0.5; }
+
+    focus-ring {
+        off
+    }
+
+    border {
+        width 2
+        active-color "#f5c2e7"
+        inactive-color "#363a4f"
+        urgent-color "#9b0000"
+    }
+}
+
+workspace "main"
+workspace "youtube"
+workspace "notes"
+workspace "discord"
+
+// note: at-startup=true matches only during first 60s.
+window-rule {
+    open-maximized true
+    open-maximized-to-edges false
+    open-fullscreen false
+}
+
+window-rule {
+    match app-id=r#"^com\.mitchellh\.ghostty$"#
+    open-maximized false
+}
+
+window-rule {
+    match at-startup=true app-id=r#"^com\.mitchellh\.ghostty$"#
+    open-on-workspace "main"
+    open-focused true
+}
+
+window-rule {
+    match at-startup=true app-id=r#"^helium$"#
+    open-on-workspace "main"
+    open-focused false
+}
+
+window-rule {
+    match at-startup=true app-id=r#"^obsidian$"#
+    open-on-workspace "notes"
+    open-focused false
+}
+
+window-rule {
+    match at-startup=true app-id=r#"^vesktop$"#
+    open-on-workspace "discord"
+    open-focused false
+}
+
+spawn-sh-at-startup "vicinae server"
+spawn-at-startup "ghostty"
+spawn-at-startup "helium-browser" "--profile-directory=Default"
+spawn-at-startup "obsidian"
+spawn-at-startup "vesktop"
+
+hotkey-overlay {
+    skip-at-startup
+}
+
+prefer-no-csd
+
+screenshot-path "~/Pictures/Screenshots/from-%Y-%m-%d-%H-%M-%S.png"
+
+animations {
+    off
+    //slowdown 0.4
+}
+
+gestures {
+    hot-corners {
+        off
+    }
+}
+
+binds {
+    Mod+T { spawn "ghostty"; }
+    Mod+W { spawn "helium-browser" "--profile-directory=Default"; }
+    Mod+Y { spawn "helium-browser" "--profile-directory=Profile 1"; }
+    Mod+Space { spawn-sh "vicinae toggle"; }
+
+    Mod+Shift+X hotkey-overlay-title="Lock the Screen: swaylock" { spawn "swaylock"; }
+    Mod+Shift+E { quit; }
+    Ctrl+Alt+Delete { quit; }
+    
+    Print { screenshot; }
+    Ctrl+Print { screenshot-screen; }
+    Alt+Print { screenshot-window; }
+    Mod+B allow-when-locked=true hotkey-overlay-title=null { spawn-sh "~/.config/dunst/scripts/battery-notify"; }
+    XF86AudioRaiseVolume allow-when-locked=true { spawn-sh "~/.config/dunst/scripts/volume-notify up"; }
+    XF86AudioLowerVolume allow-when-locked=true { spawn-sh "~/.config/dunst/scripts/volume-notify down"; }
+    XF86AudioMute allow-when-locked=true { spawn-sh "~/.config/dunst/scripts/volume-notify mute"; }
+    XF86MonBrightnessUp allow-when-locked=true { spawn-sh "~/.config/dunst/scripts/brightness-notify up"; }
+    XF86MonBrightnessDown allow-when-locked=true { spawn-sh "~/.config/dunst/scripts/brightness-notify down"; }
+
+    Mod+O repeat=false { toggle-overview; }
+    Mod+Q repeat=false { close-window; }
+    Mod+V { toggle-window-floating; }
+    Mod+Shift+V { switch-focus-between-floating-and-tiling; }
+
+    Mod+H { focus-column-left; }
+    Mod+J { focus-window-down; }
+    Mod+K { focus-window-up; }
+    Mod+L { focus-column-right; }
+
+    Mod+Shift+H { move-column-left; }
+    Mod+Shift+J { move-window-down; }
+    Mod+Shift+K { move-window-up; }
+    Mod+Shift+L { move-column-right; }
+
+    Mod+Home { focus-column-first; }
+    Mod+End { focus-column-last; }
+    Mod+Shift+Home { move-column-to-first; }
+    Mod+Shift+End { move-column-to-last; }
+
+    Mod+U { focus-workspace-down; }
+    Mod+I { focus-workspace-up; }
+    Mod+Shift+U { move-column-to-workspace-down; }
+    Mod+Shift+I { move-column-to-workspace-up; }
+    Mod+Ctrl+U { move-workspace-down; }
+    Mod+Ctrl+I { move-workspace-up; }
+
+    Mod+1 { focus-workspace "main"; }
+    Mod+2 { focus-workspace "youtube"; }
+    Mod+3 { focus-workspace "notes"; }
+    Mod+4 { focus-workspace "discord"; }
+    Mod+Shift+1 { move-column-to-workspace "main"; }
+    Mod+Shift+2 { move-column-to-workspace "youtube"; }
+    Mod+Shift+3 { move-column-to-workspace "notes"; }
+    Mod+Shift+4 { move-column-to-workspace "discord"; }
+
+    Mod+5 { focus-workspace 5; }
+    Mod+6 { focus-workspace 6; }
+    Mod+7 { focus-workspace 7; }
+    Mod+8 { focus-workspace 8; }
+    Mod+9 { focus-workspace 9; }
+    Mod+Shift+5 { move-column-to-workspace 5; }
+    Mod+Shift+6 { move-column-to-workspace 6; }
+    Mod+Shift+7 { move-column-to-workspace 7; }
+    Mod+Shift+8 { move-column-to-workspace 8; }
+    Mod+Shift+9 { move-column-to-workspace 9; }
+
+    Mod+R { switch-preset-column-width; }
+    Mod+Shift+R { switch-preset-window-height; }
+    Mod+Ctrl+R { reset-window-height; }
+    Mod+F { maximize-column; }
+    Mod+Shift+F { fullscreen-window; }
+    Mod+M { maximize-window-to-edges; }
+    Mod+Minus { set-column-width "-5%"; }
+    Mod+Equal { set-column-width "+5%"; }
+    Mod+Shift+Minus { set-window-height "-5%"; }
+    Mod+Shift+Equal { set-window-height "+5%"; }
+
+    Mod+Escape allow-inhibiting=false { toggle-keyboard-shortcuts-inhibit; }
+}

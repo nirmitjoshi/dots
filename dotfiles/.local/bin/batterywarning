@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+
+P="$(find -L /sys/class/power_supply -maxdepth 1 -name 'BAT*' -type d | head -n 1)"
+[ -n "$P" ] || exit 0
+
+LOW_WARNING_LEVEL=60
+HIGH_WARNING_LEVEL=75
+
+CAP=$(cat "$P/capacity")
+STATUS=$(cat "$P/status")
+
+if [ "$STATUS" = "Discharging" ] && [ "$CAP" -le "$LOW_WARNING_LEVEL" ]; then
+  notify-send -u critical \
+    -h string:x-dunst-stack-tag:battery-low \
+    "battery at ${CAP}%" \
+    "please charge"
+elif [ "$STATUS" = "Charging" ] && [ "$CAP" -ge "$HIGH_WARNING_LEVEL" ]; then
+  notify-send -u normal \
+    -h string:x-dunst-stack-tag:battery-charged \
+    "battery at ${CAP}%" \
+    "remove charger"
+fi

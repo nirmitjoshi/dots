@@ -1,0 +1,7 @@
+opencode
+brillo
+bibata-cursor-theme
+vicinae-bin
+vesktop-bin
+helium-browser-bin
+swaylock-effects-git

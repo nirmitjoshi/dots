@@ -1,0 +1,21 @@
+screenshots
+effect-blur=8x6
+
+indicator
+indicator-radius=75
+indicator-thickness=4
+
+clock
+timestr=%I:%M %p
+datestr=
+
+font=Terminus
+font-size=20
+
+inside-color=1e1e2ecc
+ring-color=cba6f7ff
+line-color=00000000
+text-color=cdd6f4ff
+
+key-hl-color=cba6f7ff
+bs-hl-color=f38ba8ff

@@ -1,0 +1,3 @@
+dunst.service
+kdeconnectd.service
+swaybg.service

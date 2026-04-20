@@ -1,0 +1,5 @@
+# Switch to battery (AC unplugged)
+ACTION=="change", SUBSYSTEM=="power_supply", ATTR{type}=="Mains", ATTR{online}=="0", RUN+="/usr/bin/runuser -u ${USER} -- env DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/${UID}/bus ${HOME}/.local/bin/chargingnotify 0"
+
+# Switch to AC (plugged in)
+ACTION=="change", SUBSYSTEM=="power_supply", ATTR{type}=="Mains", ATTR{online}=="1", RUN+="/usr/bin/runuser -u ${USER} -- env DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/${UID}/bus ${HOME}/.local/bin/chargingnotify 1"

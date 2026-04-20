@@ -1,0 +1,30 @@
+keybinds {
+    shared_except "locked" {
+        bind "Ctrl y" {
+            LaunchOrFocusPlugin "harpoon" {
+                floating true
+                move_to_focused_tab true
+            }
+        }
+        bind "Ctrl Shift y" {
+            LaunchOrFocusPlugin "room" {
+                floating true
+            }
+        }
+    }
+}
+
+plugins {
+    status-bar location="file:~/.config/zellij/plugins/zjstatus.wasm"
+    harpoon location="file:~/.config/zellij/plugins/harpoon.wasm"
+    room location="file:~/.config/zellij/plugins/room.wasm"
+}
+
+theme "catppuccin-mocha"
+default_layout "zj-minimal"
+
+mouse_mode true
+advanced_mouse_actions false
+pane_frames false
+
+show_startup_tips false

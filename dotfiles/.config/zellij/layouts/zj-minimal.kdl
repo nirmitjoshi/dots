@@ -1,0 +1,54 @@
+layout {
+    pane
+    pane size=2 borderless=true {
+        plugin location="status-bar" {
+            color_bg       "#1e1e2e"
+            color_surface0 "#313244"
+            color_fg       "#cdd6f4"
+            color_fg_dim   "#6c7086"
+            color_blue     "#89b4fa"
+            color_green    "#a6e3a1"
+            color_yellow   "#f9e2af"
+            color_orange   "#fab387"
+            color_red      "#f38ba8"
+            color_lavender "#b4befe"
+
+            format_left   "{mode} #[fg=$blue,bold]{session} {tabs}"
+            format_center ""
+            format_right  "{command_git_branch}"
+            format_space  ""
+
+            border_enabled  "true"
+            border_char     "-"
+            border_format   "#[fg=white]{char}"
+            border_position "top"
+
+            hide_frame_for_single_pane "true"
+
+            mode_normal        "#[fg=$blue,bold] {name} "
+            mode_locked        "#[fg=$red,bold] {name} "
+            mode_resize        "#[fg=$yellow,bold] {name} "
+            mode_pane          "#[fg=$fg,bold] {name} "
+            mode_tab           "#[fg=$lavender,bold] {name} "
+            mode_scroll        "#[fg=$orange,bold] {name} "
+            mode_enter_search  "#[fg=$yellow,bold] {name} "
+            mode_search        "#[fg=$orange,bold] {name} "
+            mode_rename_tab    "#[fg=$lavender,bold] {name} "
+            mode_rename_pane   "#[fg=$fg,bold] {name} "
+            mode_session       "#[fg=$blue,bold] {name} "
+            mode_move          "#[fg=$fg,bold] {name} "
+            mode_prompt        "#[fg=$red,bold] {name} "
+            mode_tmux          "#[fg=$orange,bold] {name} "
+            mode_default_to_mode "normal"
+
+            tab_normal   "#[fg=$fg_dim] {name} "
+            tab_active   "#[fg=$fg,bold] {name} "
+
+            command_git_branch_command     "git rev-parse --abbrev-ref HEAD"
+            command_git_branch_format      "#[fg=$green,bold] {stdout} "
+            command_git_branch_interval    "10"
+            command_git_branch_rendermode  "static"
+
+        }
+    }
+}

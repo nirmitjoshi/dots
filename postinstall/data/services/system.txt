@@ -1,0 +1,5 @@
+NetworkManager.service
+bluetooth.service
+cronie.service
+tailscaled.service
+docker.service
