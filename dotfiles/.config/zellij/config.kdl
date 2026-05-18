@@ -1,30 +1,44 @@
+theme "catppuccin-mocha"
+pane_frames true
+show_startup_tips false
+advanced_mouse_actions false
+mouse_hover_effects false
+default_layout "minimal"
+on_force_close "quit"
+default_shell "/home/nirmit/.config/zellij/scripts/zellij-shell.zsh"
+
+plugins {
+    room location="file:/home/nirmit/.config/zellij/plugins/room.wasm"
+}
+
 keybinds {
     shared_except "locked" {
-        bind "Ctrl y" {
-            LaunchOrFocusPlugin "harpoon" {
+        bind "?" {
+            Run "/home/nirmit/.config/zellij/scripts/zellij-help.zsh" {
                 floating true
-                move_to_focused_tab true
+                close_on_exit true
+                name "help"
+                x "25%"
+                y "15%"
+                width "50%"
+                height "65%"
             }
         }
-        bind "Ctrl Shift y" {
+        bind "Alt Space" {
+            Run "/usr/bin/zsh" "-i" {
+                floating true
+                close_on_exit true
+                name "scratch"
+                x "25%"
+                y "25%"
+                width "50%"
+                height "50%"
+            }
+        }
+        bind "Ctrl y" {
             LaunchOrFocusPlugin "room" {
                 floating true
             }
         }
     }
 }
-
-plugins {
-    status-bar location="file:~/.config/zellij/plugins/zjstatus.wasm"
-    harpoon location="file:~/.config/zellij/plugins/harpoon.wasm"
-    room location="file:~/.config/zellij/plugins/room.wasm"
-}
-
-theme "catppuccin-mocha"
-default_layout "zj-minimal"
-
-mouse_mode true
-advanced_mouse_actions false
-pane_frames false
-
-show_startup_tips false
