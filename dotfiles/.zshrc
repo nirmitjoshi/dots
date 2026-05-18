@@ -13,7 +13,7 @@ alias ls='eza --all --classify --group-directories-first'
 alias imv='imv -s shrink'
 alias cp='cp -i'
 alias mv='mv -i'
-alias mkdir='mkdir -p'
+alias zd='zellij a -c default'
 
 # plugins
 source /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
